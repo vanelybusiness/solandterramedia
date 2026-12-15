@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sol and Terra Media</title>
+<meta name="claude:search" content="A one-page website for a small photo, video and design studio. A centered logo and hairline-framed tagline on solid brick red sit above a swipeable photo carousel, followed by a booking form on dark espresso and an About me section with a hexagon portrait. The look matches a boutique photographer's Instagram carousels: terracotta, espresso, cream and peach, an elegant italic serif and rounded label pills.">
+<meta name="description" content="Photo, video and design in Southern Pines and Moore County, North Carolina. Book your session.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--terra:#9A5530;--esp:#2A1B15;--cream:#EFE2D0;--paper:#FBF3E8;--peach:#F1C9A5;--wine:#6E2E22;--gold:#E0A458}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--terra);color:var(--paper);font:17px/1.7 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:.95;margin:0}
+h2{font-size:clamp(50px,11vw,88px)}
+h2 i{font-style:italic;color:var(--peach)}
+img{display:block;max-width:100%}
+.wrap{max-width:780px;margin:0 auto;padding:0 24px}
+/* Carousel-style label: tracked caps in Manrope */
+.label{margin:0 0 20px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--peach)}
+.pill{display:inline-block;margin:0;padding:12px 22px 12px 26px;border-radius:20px;background:var(--esp);color:var(--cream);font:700 13px/1.4 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+/* Brick red behind the logo and carousel, same as the footer */
+.linen{background:var(--wine)}
+.linen-dark{background:var(--esp)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{text-align:center;padding:64px 24px 44px}
+.logo{display:inline-block}
+.logo img{width:min(340px,76vw);height:auto;margin:0 auto;filter:drop-shadow(0 4px 18px rgba(42,27,21,.35))}
+/* Tagline: hairlines and a small sun, echoing the logo */
+.tag{display:flex;align-items:center;justify-content:center;gap:16px;margin:30px auto 0;max-width:620px;font:500 clamp(15px,3.6vw,19px)/1.4 Manrope,sans-serif;letter-spacing:.03em;color:var(--paper)}
+.tag::before,.tag::after{content:"";flex:1 1 40px;max-width:90px;height:1px;background:linear-gradient(90deg,transparent,#F8C470)}
+.tag::after{transform:scaleX(-1)}
+.tag b{font-weight:500;color:#F8C470}
+</style>
+<div class="linen">
+<header class="top" id="top">
+  <a class="logo" href="#top" aria-label="Sol and Terra Media, back to top">
+    <img src="images/logo-bright.png" alt="Sol and Terra Media">
+  </a>
+  <p class="tag"><span>Every season, every memory, <b>preserved.</b></span></p>
+</header>
+
+<style>
+.car{padding-bottom:72px}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 4vw}
+.track::-webkit-scrollbar{display:none}
+/* Each photo sits in a light cream frame with a thin gold inner line, like a print */
+.slide{flex:none;height:min(72vh,640px,118vw);max-width:92vw;scroll-snap-align:center;overflow:hidden;background:var(--paper);padding:5px;border-radius:3px;box-shadow:0 22px 40px rgba(42,27,21,.5)}
+.slide img{outline:1px solid rgba(224,164,88,.5);outline-offset:-4px}
+.slide:not(:has(img)){aspect-ratio:4/5}
+.slide img{height:100%;width:auto;max-width:calc(92vw - 10px);object-fit:cover}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:26px}
+.arw{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(251,243,232,.6);background:transparent;color:var(--paper);display:grid;place-items:center;cursor:pointer}
+.arw:hover{background:var(--paper);color:var(--terra)}
+.dots{display:flex;gap:9px}
+.dots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:rgba(251,243,232,.4);cursor:pointer}
+.dots button[aria-current=true]{background:var(--paper);transform:scale(1.25)}
+.swipe{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 0;font:700 13px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--cream)}
+</style>
+<div class="car" aria-roledescription="carousel" aria-label="Photo gallery">
+  <div class="track" id="track" tabindex="0"></div>
+  <div class="ctrl">
+    <button class="arw" id="prev" type="button" aria-label="Previous photo"><svg width="22" height="14" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M38 12H4M14 3 4 12l10 9"/></svg></button>
+    <div class="dots" id="dots"></div>
+    <button class="arw" id="next" type="button" aria-label="Next photo"><svg width="22" height="14" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h34M26 3l10 9-10 9"/></svg></button>
+  </div>
+  <p class="swipe">Swipe for more <svg aria-hidden="true" width="30" height="18" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h34M26 3l10 9-10 9"/></svg></p>
+</div>
+</div>
+
+<style>
+#book{padding:96px 0}
+.lead{font-size:18px;color:#e6d6c4;margin:30px 0 0}
+form{display:grid;gap:18px;margin-top:40px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+label{display:grid;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--peach)}
+input,select,textarea{font:16px Manrope,sans-serif;letter-spacing:0;text-transform:none;color:var(--paper);background:rgba(251,243,232,.06);border:1.5px solid rgba(251,243,232,.28);border-radius:14px;padding:14px 16px;min-height:52px;width:100%}
+select option{color:var(--esp)}
+input::placeholder,textarea::placeholder{color:rgba(251,243,232,.45)}
+input:focus,select:focus,textarea:focus{border-color:var(--peach);outline:0}
+textarea{min-height:140px;resize:vertical}
+.send{font:700 15px Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;background:var(--terra);color:var(--cream);border:0;border-radius:20px;padding:20px;min-height:60px;cursor:pointer;margin-top:6px}
+.send:hover{background:var(--cream);color:var(--esp)}
+.hp{position:absolute;left:-9999px}
+.alt{margin:34px 0 0;padding-top:28px;border-top:2px solid rgba(251,243,232,.22)}
+.alt a{display:block;font-family:"Instrument Serif",serif;font-size:clamp(26px,6.5vw,40px);line-height:1.1;color:var(--paper);text-decoration:none;overflow-wrap:anywhere}
+.alt a:hover{color:var(--peach)}
+.alt small{display:block;margin-top:6px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--peach)}
+</style>
+<section id="book" class="linen-dark">
+  <div class="wrap">
+    <p class="label">Book a session</p>
+    <h2>Let's make something <i>together.</i></h2>
+    <p class="lead">Now booking sessions in Southern Pines, Moore County and neighboring areas, with travel available on request. Tell me what you have in mind and I'll get back to you with dates and pricing.</p>
+    <form action="https://formsubmit.co/hello@solandterramedia.com" method="POST">
+      <input type="hidden" name="_subject" value="New booking request - Sol and Terra Media">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="two">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <div class="two">
+        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        <label>Session type
+          <select name="session" required>
+            <option value="">Choose one</option>
+            <option>Holiday mini session</option>
+            <option>Quinceañera</option>
+            <option>Couples</option>
+            <option>Pets</option>
+            <option>Family</option>
+            <option>Video or design</option>
+            <option>Something else</option>
+          </select>
+        </label>
+      </div>
+      <div class="two">
+        <label>Preferred date<input type="date" name="date"></label>
+        <label>Language
+          <select name="language"><option>English</option><option>Español</option></select>
+        </label>
+      </div>
+      <label>Tell me about it<textarea name="message" placeholder="Who's in the photos, the feel you want, any ideas"></textarea></label>
+      <button class="send" type="submit">Send request</button>
+    </form>
+    <div class="alt">
+      <a href="mailto:hello@solandterramedia.com">hello@solandterramedia.com</a>
+      <small>Prefer email?</small>
+    </div>
+  </div>
+</section>
+
+<style>
+#about{background:var(--cream);color:var(--esp);padding:96px 0}
+#about .label{color:var(--terra)}
+#about h2 i{color:var(--terra);font-style:normal}
+.me{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.hex{filter:drop-shadow(0 18px 24px rgba(42,27,21,.3))}
+.hex>div{aspect-ratio:600/693;background:var(--peach);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);padding:3.4%}
+.hex .ph{width:100%;height:100%;overflow:hidden;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+/* Portrait is pre-cropped to the hexagon's shape */
+.hex img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.me p{margin:0 0 1em;font-size:17px}
+/* Services line under the name: no box, gold sun dots between */
+.me .svc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:16px 0 24px;font:500 18px/1.3 Manrope,sans-serif;letter-spacing:.03em;color:var(--terra)}
+.svc i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.me .sig{font-family:"Instrument Serif",serif;font-size:38px;line-height:1.2;color:var(--terra);margin:0}
+@media(max-width:700px){.me{grid-template-columns:1fr;gap:36px}.hex{max-width:300px;margin:0 auto}}
+</style>
+<section id="about">
+  <div class="wrap me">
+    <!-- Your portrait is images/about.jpg -->
+    <div class="hex"><div><div class="ph"><img src="images/about.jpg" alt="Vanely, the photographer behind Sol and Terra Media"></div></div></div>
+    <div>
+      <p class="label">About me</p>
+      <h2>Hi, I'm <i>Vanely</i></h2>
+      <p class="svc">Photo<i aria-hidden="true"></i>Video<i aria-hidden="true"></i>Design</p>
+      <p>The photographer and creative behind Sol and Terra Media. I make warm, honest photos of people and the moments they want to keep.</p>
+      <p>The name Sol &amp; Terra means Sun &amp; Earth, inspired by my beautiful island, Puerto Rico. I offer a warm and welcoming environment in my sessions, and I'm all about getting to know my clients.</p>
+      <p>Let's chat!</p>
+      <p class="sig">- Vanely</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--wine);text-align:center;padding:60px 24px 68px;font-size:15px;color:var(--peach)}
+footer img{width:180px;height:auto;margin:0 auto 26px}
+footer a{color:var(--paper);text-decoration:none}
+footer a:hover{color:var(--peach)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+footer small{display:block;margin-top:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(241,201,165,.75)}
+</style>
+<footer>
+  <img src="images/logo-light.png" alt="Sol and Terra Media">
+  <div class="row">
+    <a href="mailto:hello@solandterramedia.com">hello@solandterramedia.com</a>
+    <a href="https://instagram.com/solandterramedia">@solandterramedia</a>
+  </div>
+  <small>Southern Pines, NC · Hablo español</small>
+</footer>
+
+<script>
+{
+  // List your carousel photos here, in the order you want them.
+  const photos = [
+    "images/1.jpg",
+    "images/6.jpg",
+    "images/7.jpg",
+    "images/2.jpg",
+    "images/3.jpg",
+    "images/4.jpg",
+    "images/5.jpg"
+  ];
+  const track = document.getElementById("track");
+  const dots = document.getElementById("dots");
+  track.innerHTML = photos.map((src, i) =>
+    `<div class="slide" aria-label="Photo ${i+1} of ${photos.length}"><img src="${src}" alt="Sol and Terra Media photo ${i+1}" onerror="this.remove()"></div>`
+  ).join("");
+  dots.innerHTML = photos.map((_, i) => `<button type="button" aria-label="Go to photo ${i+1}"></button>`).join("");
+  const slides = [...track.children];
+  const dotBtns = [...dots.children];
+  let cur = 0;
+  const go = i => {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides[cur].scrollIntoView({behavior:"smooth", block:"nearest", inline:"center"});
+  };
+  const mark = () => {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, d = Infinity;
+    slides.forEach((s, i) => { const c = s.offsetLeft + s.offsetWidth / 2; if (Math.abs(c - mid) < d) { d = Math.abs(c - mid); best = i; } });
+    cur = best;
+    dotBtns.forEach((b, i) => b.setAttribute("aria-current", i === best));
+  };
+  track.addEventListener("scroll", () => requestAnimationFrame(mark), {passive:true});
+  document.getElementById("prev").addEventListener("click", () => go(cur - 1));
+  document.getElementById("next").addEventListener("click", () => go(cur + 1));
+  dotBtns.forEach((b, i) => b.addEventListener("click", () => go(i)));
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+  });
+  mark();
+  track.querySelectorAll("img").forEach(im => im.addEventListener("load", mark));
+  window.addEventListener("load", mark);
+}
+</script>
+</body>
+</html>
